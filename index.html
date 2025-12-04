@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Izzat</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <!-- Konfigurasi Tailwind & Custom Styles -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#030014',
+                        primary: '#7000df', /* Ungu Neon */
+                        secondary: '#00f3ff', /* Cyan/Biru Neon */
+                        surface: '#0f0c29',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030014;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7000df;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f3ff;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-card {
+            background: rgba(15, 12, 41, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(112, 0, 223, 0.3);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-nav {
+            background: rgba(3, 0, 20, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+        }
+
+        /* Neon Text Utilities */
+        .text-glow-purple {
+            text-shadow: 0 0 10px rgba(112, 0, 223, 0.7);
+        }
+        .text-glow-cyan {
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.7);
+        }
+        
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(to right, #00f3ff, #bc13fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Background Animated Orbs */
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="bg-dark text-white overflow-x-hidden selection:bg-secondary selection:text-dark">
+
+    <!-- Latar Belakang Animasi -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+        <div class="bg-orb w-96 h-96 bg-primary top-0 left-10 animate-blob"></div>
+        <div class="bg-orb w-96 h-96 bg-secondary bottom-0 right-10 animate-blob animation-delay-2000"></div>
+        <div class="bg-orb w-80 h-80 bg-purple-800 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <!-- Navigasi -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-display font-bold tracking-wider">
+                <span class="text-secondary">PORTFOLIO</span>
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="hover:text-secondary transition-colors font-medium">Beranda</a>
+                <a href="#about" class="hover:text-secondary transition-colors font-medium">Tentang</a>
+                <a href="#projects" class="hover:text-secondary transition-colors font-medium">Proyek</a>
+                <a href="#contact" class="px-5 py-2 border border-secondary text-secondary rounded-full hover:bg-secondary hover:text-dark transition-all duration-300">Hubungi Saya</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-2xl" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu Dropdown -->
+        <div class="md:hidden hidden bg-dark border-t border-gray-800 absolute w-full" id="mobile-menu">
+            <div class="flex flex-col p-4 space-y-4 text-center">
+                <a href="#home" class="py-2 hover:text-secondary">Beranda</a>
+                <a href="#about" class="py-2 hover:text-secondary">Tentang</a>
+                <a href="#projects" class="py-2 hover:text-secondary">Proyek</a>
+                <a href="#contact" class="py-2 text-secondary font-bold">Hubungi Saya</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 px-6">
+        <div class="container mx-auto grid md:grid-cols-2 gap-12 items-center">
+            
+            <!-- Text Content -->
+            <div class="space-y-6 z-10">
+                <div class="inline-block px-3 py-1 rounded-full border border-primary bg-primary/20 text-sm font-medium tracking-wide mb-2 text-secondary">
+                    <i class="fas fa-circle text-[8px] mr-2 animate-pulse"></i> OPEN FOR INTERNSHIP
+                </div>
+                <h1 class="text-5xl md:text-7xl font-display font-bold leading-tight">
+                    Mengubah Data <br>
+                    Menjadi <span class="gradient-text" id="typewriter"></span>
+                </h1>
+                <p class="text-gray-400 text-lg md:text-xl max-w-lg leading-relaxed">
+                    Halo, saya <span class="text-white font-bold">Izzat Muhammad Akhsan</span>. Mahasiswa Sains Data semester 5 yang berminat pada Data Science dan Machine Learning.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="#projects" class="px-8 py-4 bg-primary rounded-lg font-bold hover:bg-purple-600 transition-all shadow-[0_0_20px_rgba(112,0,223,0.5)] text-center">
+                        Lihat Portfolio
+                    </a>
+                </div>
+            </div>
+
+            <!-- Visual / Image Placeholder -->
+            <div class="relative z-10 flex justify-center">
+                <div class="relative w-full max-w-md aspect-square">
+                    <!-- Decorative Circles -->
+                    <div class="absolute inset-0 border-2 border-primary/30 rounded-full animate-[spin_10s_linear_infinite]"></div>
+                    <div class="absolute inset-4 border-2 border-secondary/30 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
+                    
+                    <!-- Profile Photo -->
+                    <div class="absolute inset-8 rounded-full overflow-hidden border-4 border-primary/50 shadow-[0_0_30px_rgba(112,0,223,0.5)]">
+                        <img src="fotoprofil.png" alt="Foto Profil Izzat Muhammad Akhsan" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Skills Section -->
+    <section id="about" class="py-20 relative z-10">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-display font-bold mb-4">Tentang <span class="text-secondary">Saya</span></h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Bio -->
+                <div class="glass-card p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold mb-4 text-white">Perjalanan Akademis</h3>
+                    <p class="text-gray-300 mb-4 leading-relaxed">
+                        Sebagai mahasiswa semester 5, saya telah mendalami dasar-dasar statistika, algoritma, dan pemrograman. Saya memiliki ketertarikan khusus terkait Data Science dan Machine Learning.
+                    </p>
+                    <p class="text-gray-300 leading-relaxed">
+                        Saat ini saya sedang mencari kesempatan magang untuk menerapkan kemampuan teknis saya dalam lingkungan profesional.
+                    </p>
+                    
+                    <div class="mt-8 grid grid-cols-2 gap-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-secondary rounded-full"></div>
+                            <span class="text-sm font-bold">Data Cleaning</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-secondary rounded-full"></div>
+                            <span class="text-sm font-bold">Predictive Modeling</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-secondary rounded-full"></div>
+                            <span class="text-sm font-bold">Data Visualization</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-secondary rounded-full"></div>
+                            <span class="text-sm font-bold">Machine Learning</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills Grid -->
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-gray-200">Tech Stack & Tools</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        <!-- Skill Item -->
+                        <div class="p-4 border border-gray-700 rounded-xl hover:border-secondary hover:bg-secondary/10 transition-all group">
+                            <i class="fab fa-python text-3xl text-yellow-400 mb-2 group-hover:scale-110 transition-transform block"></i>
+                            <span class="font-medium">Python</span>
+                        </div>
+                        <div class="p-4 border border-gray-700 rounded-xl hover:border-secondary hover:bg-secondary/10 transition-all group">
+                            <i class="fas fa-chart-pie text-3xl text-blue-500 mb-2 group-hover:scale-110 transition-transform block"></i>
+                            <span class="font-medium">Looker Studio</span>
+                        </div>
+                        <div class="p-4 border border-gray-700 rounded-xl hover:border-secondary hover:bg-secondary/10 transition-all group">
+                            <i class="fas fa-file-excel text-3xl text-green-500 mb-2 group-hover:scale-110 transition-transform block"></i>
+                            <span class="font-medium">Excel</span>
+                        </div>                        
+                        <div class="p-4 border border-gray-700 rounded-xl hover:border-secondary hover:bg-secondary/10 transition-all group">
+                            <i class="fab fa-r-project text-3xl text-blue-600 mb-2 group-hover:scale-110 transition-transform block"></i>
+                            <span class="font-medium">R Studio</span>
+                        </div>
+                        <div class="p-4 border border-gray-700 rounded-xl hover:border-secondary hover:bg-secondary/10 transition-all group">
+                            <i class="fas fa-chart-bar text-3xl text-yellow-500 mb-2 group-hover:scale-110 transition-transform block"></i>
+                            <span class="font-medium">Power BI</span>
+                        </div>
+                        <div class="p-4 border border-gray-700 rounded-xl hover:border-secondary hover:bg-secondary/10 transition-all group">
+                            <i class="fab fa-github text-3xl text-white mb-2 group-hover:scale-110 transition-transform block"></i>
+                            <span class="font-medium">Git</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-dark/50 relative z-10">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-display font-bold mb-2">Proyek <span class="text-primary">Unggulan</span></h2>
+                    <p class="text-gray-400">Proyek analisis data menggunakan Python.</p>
+                </div>
+                <a href="#contact" class="hidden md:inline-block text-secondary hover:text-white transition-colors mt-4 md:mt-0">
+                    Lihat GitHub <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+
+            <!-- Kartu Proyek Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                
+                <!-- Project Card 1: Forecasting -->
+                <div class="glass-card rounded-xl overflow-hidden group hover:transform hover:-translate-y-2 transition-all duration-300">
+                    <div class="h-48 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center relative overflow-hidden">
+                        <!-- Overlay Effect -->
+                        <div class="absolute inset-0 bg-primary/20 group-hover:bg-primary/0 transition-all"></div>
+                        <i class="fas fa-users-slash text-6xl text-gray-700 group-hover:text-primary transition-colors"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs px-2 py-1 rounded bg-blue-900 text-blue-200">Python</span>
+                            <span class="text-xs px-2 py-1 rounded bg-blue-900 text-blue-200">ARIMA</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 group-hover:text-secondary transition-colors">Solana Price Prediction</h3>
+                        <p class="text-gray-400 text-sm mb-4">
+                            Model prediksi harga cryptocurrency Solana (SOL) menggunakan model ARIMA berdasarkan data historis.
+                        </p>
+                        <div class="flex justify-between items-center pt-4 border-t border-gray-700">
+                            <a href="https://github.com/izzatakhsan/google-colab" class="text-sm font-bold text-white hover:text-secondary"><i class="fab fa-github mr-2"></i> Repository</a>
+                            <a href="https://colab.research.google.com/drive/1xduXkl-QFsGelcu40Glyo3hEr7f-nPnq?usp=sharing" class="text-sm font-bold text-white hover:text-secondary"><i class="fas fa-external-link-alt mr-2"></i> Colab</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 2: Airbnb Dashboard (UPDATED) -->
+                <div class="glass-card rounded-xl overflow-hidden group hover:transform hover:-translate-y-2 transition-all duration-300">
+                    <!-- Image Container -->
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-secondary/20 group-hover:bg-secondary/0 transition-all z-10"></div>
+                        <!-- Pastikan file gambar bernama 'airbnb-dashboard.jpg' ada di folder yang sama -->
+                        <img src="airbnb-dashboard.jpg" alt="Airbnb Dashboard Analysis" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs px-2 py-1 rounded bg-red-900 text-red-200">Data Viz</span>
+                            <span class="text-xs px-2 py-1 rounded bg-red-900 text-red-200">Analytics</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 group-hover:text-secondary transition-colors">Airbnb Dashboard Analysis</h3>
+                        <p class="text-gray-400 text-sm mb-4">
+                            Analisis visual performa listing Airbnb (New York), melacak tren review tahunan, harga rata-rata per distrik, dan tipe properti.
+                        </p>
+                        <div class="flex justify-between items-center pt-4 border-t border-gray-700">
+                            <a href="#" class="text-sm font-bold text-white hover:text-secondary"><i class="fab fa-github mr-2"></i> Repository</a>
+                            <a href="#" class="text-sm font-bold text-white hover:text-secondary"><i class="fas fa-eye mr-2"></i> View</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 3: Sentiment Analysis -->
+                <div class="glass-card rounded-xl overflow-hidden group hover:transform hover:-translate-y-2 transition-all duration-300">
+                    <div class="h-48 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-purple-900/20 group-hover:bg-purple-900/0 transition-all"></div>
+                        <i class="fas fa-shopping-basket text-6xl text-gray-700 group-hover:text-purple-400 transition-colors"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs px-2 py-1 rounded bg-purple-900 text-purple-200">Python</span>
+                            <span class="text-xs px-2 py-1 rounded bg-purple-900 text-purple-200">IndoBERT</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 group-hover:text-secondary transition-colors">Sentiment Analysis Website</h3>
+                        <p class="text-gray-400 text-sm mb-4">
+                            Analisis sentimen dengan model IndoBERT yang diintegrasikan ke dalam aplikasi web menggunakan Flask.
+                        </p>
+                        <div class="flex justify-between items-center pt-4 border-t border-gray-700">
+                            <a href="https://github.com/izzatakhsan/sentimenter" class="text-sm font-bold text-white hover:text-secondary"><i class="fab fa-github mr-2"></i> Repository</a>
+                            <a href="https://huggingface.co/spaces/izzatakhsan/sentimenter" class="text-sm font-bold text-white hover:text-secondary"><i class="fas fa-file-alt mr-2"></i> Web</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- NEW: Live Dashboard Section -->
+            <div class="mt-16 border-t border-gray-800 pt-16">
+                <div class="text-center mb-10">
+                    <span class="text-secondary text-sm font-bold tracking-widest uppercase mb-2 block">Live Demo</span>
+                    <h3 class="text-2xl md:text-3xl font-display font-bold">Interactive <span class="text-primary">Dashboard</span></h3>
+                    <p class="text-gray-400 mt-2 max-w-2xl mx-auto">
+                        Di bawah ini adalah dashboard visualisasi data menggunakan Looker Studio dan Power BI.
+                    </p>
+                </div>
+
+                <!-- Dashboard Container 1 -->
+                <div class="glass-card rounded-2xl p-2 md:p-4 max-w-5xl mx-auto shadow-[0_0_40px_rgba(112,0,223,0.2)]">
+                    <!-- Responsive Iframe Wrapper (16:9 Aspect Ratio) -->
+                    <div class="relative w-full overflow-hidden rounded-xl bg-gray-900" style="padding-top: 56.25%;">
+                        <iframe 
+                            src="https://lookerstudio.google.com/embed/reporting/2684c864-de8e-46aa-9896-4167f5a82788/page/UeiXF" 
+                            frameborder="0" 
+                            style="border:0; position: absolute; top: 0; left: 0; width: 100%; height: 100%;" 
+                            allowfullscreen 
+                            sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox">
+                        </iframe>
+                    </div>
+                    <div class="mt-4 flex justify-between items-center px-2">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                            <span class="text-xs text-gray-400">Live Data Connection</span>
+                        </div>
+                        <span class="text-xs text-gray-500">Powered by Google Looker Studio</span>
+                    </div>
+                </div>
+
+                <!-- Dashboard Container 2 -->
+                <div class="glass-card rounded-2xl p-2 md:p-4 max-w-5xl mx-auto shadow-[0_0_40px_rgba(112,0,223,0.2)]">
+                    <!-- Responsive Iframe Wrapper (16:9 Aspect Ratio) -->
+                    <div class="relative w-full overflow-hidden rounded-xl bg-gray-900" style="padding-top: 56.25%;">
+                        <iframe 
+                            src="https://lookerstudio.google.com/embed/reporting/41991b7c-a5e0-42da-a339-43e361087ce6/page/nG0YE"
+                            frameborder="0"
+                            style="border:0; position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+                            allowfullscreen
+                            sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox">
+                        </iframe>
+                    </div>
+                    <div class="mt-4 flex justify-between items-center px-2">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                            <span class="text-xs text-gray-400">Live Data Connection</span>
+                        </div>
+                        <span class="text-xs text-gray-500">Powered by Google Looker Studio</span>
+                    </div>
+                </div>
+
+                <!-- Static Image Section (Added Below) -->
+                <div class="mt-8">
+                    <div class="text-center mb-4">
+                        <span class="text-xs text-gray-500">Tampilan Statis / Snapshot</span>
+                    </div>
+                    <div class="glass-card rounded-2xl p-2 md:p-4 max-w-5xl mx-auto shadow-[0_0_40px_rgba(112,0,223,0.2)]">
+                        <div class="relative w-full overflow-hidden rounded-xl bg-gray-900">
+                            <!-- Menggunakan w-full agar lebar mengikuti container di atasnya -->
+                            <img src="airbnb-dashboard.jpg" alt="Airbnb Dashboard Static View" class="w-full h-auto object-cover block">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="mt-12 text-center md:hidden">
+                <a href="#" class="text-secondary hover:text-white transition-colors">
+                    Lihat Proyek Lainnya di GitHub <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 relative z-10">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="glass-card rounded-2xl p-8 md:p-12 text-center border-t-4 border-t-secondary">
+                <h2 class="text-3xl md:text-4xl font-display font-bold mb-6">Siap Berkolaborasi?</h2>
+                <p class="text-gray-300 mb-8 text-lg">
+                    Saya sangat antusias untuk memulai karir saya sebagai Data Analyst & Data Scientist. 
+                    Jika Anda memiliki kesempatan atau ingin berdiskusi tentang data, let's connect!
+                </p>
+                
+                <div class="flex flex-col md:flex-row justify-center items-center gap-6 mb-8">
+                    <a href="mailto:akhsanizma@gmail.com" class="flex items-center space-x-3 bg-gray-800 hover:bg-gray-700 px-6 py-4 rounded-xl transition-all w-full md:w-auto justify-center">
+                        <i class="fas fa-envelope text-secondary text-xl"></i>
+                        <span class="font-medium">akhsanizma@gmail.com</span>
+                    </a>
+                    <a href="https://linkedin.com/in/izzatakhsan" class="flex items-center space-x-3 bg-[#0077b5] hover:opacity-90 px-6 py-4 rounded-xl transition-all w-full md:w-auto justify-center">
+                        <i class="fab fa-linkedin text-white text-xl"></i>
+                        <span class="font-medium text-white">LinkedIn Profile</span>
+                    </a>
+                    <a href="https://github.com/izzatakhsan" class="flex items-center space-x-3 bg-[#333] hover:opacity-90 px-6 py-4 rounded-xl transition-all w-full md:w-auto justify-center">
+                        <i class="fab fa-github text-white text-xl"></i>
+                        <span class="font-medium text-white">GitHub Profile</span>
+                    </a>
+                </div>
+
+                <p class="text-gray-500 text-sm">
+                    Terbuka untuk posisi internship.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black/80 border-t border-gray-900 py-8 relative z-10">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-gray-500 text-sm">
+                &copy; Copyright 2025
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Typewriter Effect
+        const textElement = document.getElementById('typewriter');
+        const phrases = ['Insight Bisnis.', 'Solusi Nyata.', 'Prediksi Akurat.'];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typeSpeed = 100;
+
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+            
+            if (isDeleting) {
+                textElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+                typeSpeed = 50;
+            } else {
+                textElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+                typeSpeed = 100;
+            }
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                isDeleting = true;
+                typeSpeed = 2000; // Pause at end
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typeSpeed = 500; // Pause before new word
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+
+        document.addEventListener('DOMContentLoaded', type);
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Navbar blur effect on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
